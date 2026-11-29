@@ -1,0 +1,173 @@
+@model RealEstate.Web.ViewModels.PropertyDetailsVM
+@{
+    var p = Model.Property;
+    ViewData["Title"] = p.Title;
+
+    var money = new System.Globalization.NumberFormatInfo { NumberGroupSeparator = ".", NumberDecimalSeparator = "," };
+    string Euro(decimal value) => "€" + value.ToString("#,0", money);
+
+    var images = (p.Images ?? new List<PropertyImage>())
+        .OrderByDescending(i => i.IsPrimary)
+        .ThenBy(i => i.SortOrder)
+        .ToList();
+    var first = images.FirstOrDefault();
+
+    var place = string.Join(" · ", new[] { p.Neighbourhood?.Name, p.City?.Name }.Where(s => !string.IsNullOrEmpty(s)));
+
+    var specs = new List<(string Label, string Value)>();
+    if (p.PropertyType != null) specs.Add(("Lloji", p.PropertyType.Name ?? ""));
+    if (p.City != null) specs.Add(("Qyteti", p.City.Name));
+    if (p.Neighbourhood != null) specs.Add(("Lagjja", p.Neighbourhood.Name ?? ""));
+    if (!string.IsNullOrWhiteSpace(p.Address)) specs.Add(("Adresa", p.Address));
+    if (p.Bedrooms != null) specs.Add(("Dhoma gjumi", p.Bedrooms.ToString()!));
+    if (p.Bathrooms != null) specs.Add(("Banjo", p.Bathrooms.ToString()!));
+    if (p.Floor != null) specs.Add(("Kati", p.Floor + (p.TotalFloors != null ? " nga " + p.TotalFloors : "")));
+    if (p.YearBuilt != null) specs.Add(("Viti i ndërtimit", p.YearBuilt.ToString()!));
+
+    var mapQuery = string.Join(", ", new[] { p.Address, p.Neighbourhood?.Name, p.City?.Name, "Shqipëri" }.Where(s => !string.IsNullOrWhiteSpace(s)));
+    var mapUrl = "https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString(mapQuery);
+
+    var whatsAppDigits = new string((Model.Contact?.WhatsAppNumber ?? "").Where(char.IsDigit).ToArray());
+    var whatsAppText = "Përshëndetje, jam i interesuar për pronën REF " + p.ReferenceCode + " (" + p.Title + ").";
+    var whatsAppUrl = whatsAppDigits.Length > 0 ? "https://wa.me/" + whatsAppDigits + "?text=" + Uri.EscapeDataString(whatsAppText) : null;
+
+    var phone = Model.Contact?.PhoneNumber;
+    var phoneHref = string.IsNullOrWhiteSpace(phone) ? null : "tel:" + new string(phone.Where(c => char.IsDigit(c) || c == '+').ToArray());
+}
+
+<nav class="gd-crumbs" aria-label="Rruga">
+    <a asp-area="Customer" asp-controller="Property" asp-action="Index">Pronat</a>
+    @if (p.City != null)
+    {
+        <span aria-hidden="true">/</span>
+        <span>@p.City.Name</span>
+    }
+    <span aria-hidden="true">/</span>
+    <span class="gd-mono">REF @p.ReferenceCode</span>
+</nav>
+
+<div class="gd-detail">
+    <div class="gd-detail-main">
+        <div class="gd-gallery">
+            <div class="gd-photo gd-wide gd-gallery-main">
+                <span class="gd-ref">@p.ReferenceCode</span>
+                @if (first != null)
+                {
+                    <img id="gdMainPhoto" src="@first.ImageUrl" alt="@(first.AltText ?? p.Title)" />
+                    @if (images.Count > 1)
+                    {
+                        <span class="gd-photo-count gd-mono"><span id="gdPhotoIndex">1</span> / @images.Count</span>
+                    }
+                }
+                else
+                {
+                    <span class="gd-photo-empty"><i class="bi bi-image"></i></span>
+                }
+            </div>
+            @if (images.Count > 1)
+            {
+                <div class="gd-thumbs" role="group" aria-label="Fotot">
+                    @for (var i = 0; i < images.Count; i++)
+                    {
+                        var img = images[i];
+                        <button type="button" class="gd-thumb @(i == 0 ? "is-active" : null)" data-gd-thumb data-src="@img.ImageUrl" data-alt="@(img.AltText ?? p.Title)" data-index="@(i + 1)" aria-pressed="@(i == 0 ? "true" : "false")" aria-label="Foto @(i + 1)">
+                            <img src="@img.ImageUrl" alt="" loading="lazy" />
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(p.Description))
+        {
+            <section class="gd-detail-block">
+                <div class="gd-eyebrow">Përshkrimi</div>
+                <div class="gd-prose">@Html.Raw(p.Description)</div>
+            </section>
+        }
+
+        @if (Model.Amenities.Any())
+        {
+            <section class="gd-detail-block">
+                <div class="gd-eyebrow">Pajisjet</div>
+                <ul class="gd-amenities">
+                    @foreach (var amenity in Model.Amenities.OrderBy(a => a.Name))
+                    {
+                        <li><i class="@(string.IsNullOrEmpty(amenity.IconClass) ? "bi bi-check2" : amenity.IconClass)" aria-hidden="true"></i>@amenity.Name</li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>
+
+    <aside class="gd-detail-side">
+        <div class="gd-eyebrow">@p.PropertyType?.Name@(place.Length > 0 ? " · " + place : "")</div>
+        <h1 class="gd-detail-title">@p.Title</h1>
+
+        @if (p.AreaM2 != null)
+        {
+            <div class="gd-dim" title="Sipërfaqja"><i></i>@p.AreaM2 m²<i></i></div>
+        }
+
+        <div class="gd-detail-prices">
+            @if (p.SalePrice != null)
+            {
+                <div class="gd-detail-price">
+                    <span class="gd-eyebrow">Shitje</span>
+                    <strong>@Euro(p.SalePrice.Value)</strong>
+                </div>
+            }
+            @if (p.RentPrice != null)
+            {
+                <div class="gd-detail-price">
+                    <span class="gd-eyebrow">Qira</span>
+                    <strong>@Euro(p.RentPrice.Value) <small>/ muaj</small></strong>
+                    @if (p.Deposit != null || p.MinimumTermMonths != null)
+                    {
+                        <span class="gd-muted small">
+                            @(p.Deposit != null ? "Depozitë " + Euro(p.Deposit.Value) : "")@(p.Deposit != null && p.MinimumTermMonths != null ? " · " : "")@(p.MinimumTermMonths != null ? "minimumi " + p.MinimumTermMonths + " muaj" : "")
+                        </span>
+                    }
+                </div>
+            }
+            @if (p.SalePrice == null && p.RentPrice == null)
+            {
+                <div class="gd-detail-price"><strong>Çmimi me kërkesë</strong></div>
+            }
+        </div>
+
+        <div class="gd-detail-actions">
+            @if (whatsAppUrl != null)
+            {
+                <a class="btn-gd text-decoration-none" href="@whatsAppUrl" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Pyet për REF @p.ReferenceCode</a>
+            }
+            @if (phoneHref != null)
+            {
+                <a class="btn-gd-line text-decoration-none" href="@phoneHref"><i class="bi bi-telephone"></i>@phone</a>
+            }
+            @if (whatsAppUrl == null && phoneHref == null)
+            {
+                <a class="btn-gd text-decoration-none" href="#kontakti"><i class="bi bi-chat"></i>Na kontaktoni</a>
+            }
+        </div>
+
+        @if (specs.Count > 0)
+        {
+            <dl class="gd-spec">
+                @foreach (var spec in specs)
+                {
+                    <div>
+                        <dt>@spec.Label</dt>
+                        <dd>@spec.Value</dd>
+                    </div>
+                }
+            </dl>
+        }
+
+        <a class="gd-map-link" href="@mapUrl" target="_blank" rel="noopener"><i class="bi bi-geo-alt"></i>Shiko zonën në hartë</a>
+    </aside>
+</div>
+
+@section Scripts {
+    <script src="~/js/property-details.js" asp-append-version="true"></script>
+}

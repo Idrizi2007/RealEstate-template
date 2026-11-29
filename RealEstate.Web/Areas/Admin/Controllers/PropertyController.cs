@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Ganss.Xss;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RealEstate.DataAccess.Repository.IRepository;
 using RealEstate.Models;
@@ -32,10 +33,10 @@ namespace RealEstate.Web.Areas.Admin.Controllers
             PropertyVM propertyVM = new PropertyVM()        
             {
                 Property = new Property(),
-                PropertyTypes = (await _unitOfWork.PropertyTypes.GetAllAsync()).ToSelectList(),
-                Cities = (await _unitOfWork.City.GetAllAsync()).ToSelectList(),
-                Neighbourhoods = (await _unitOfWork.Neighbourhood.GetAllAsync()).ToSelectList(),
-                Amenities = (await _unitOfWork.Amenities.GetAllAsync())
+                PropertyTypes = (await _unitOfWork.PropertyTypes!.GetAllAsync()).ToSelectList(),
+                Cities = (await _unitOfWork.City!.GetAllAsync()).ToSelectList(),
+                Neighbourhoods = (await _unitOfWork.Neighbourhood!.GetAllAsync()).ToSelectList(),
+                Amenities = (await _unitOfWork.Amenities!.GetAllAsync())
             };
             if (id == null || id == 0)
             {
@@ -61,6 +62,7 @@ namespace RealEstate.Web.Areas.Admin.Controllers
             }
             if (ModelState.IsValid)
             {
+                propertyvm.Property.Description = new HtmlSanitizer().Sanitize(propertyvm.Property.Description ?? "");
                 bool isNew = propertyvm.Property.Id == 0;
                 if (isNew)
                 {

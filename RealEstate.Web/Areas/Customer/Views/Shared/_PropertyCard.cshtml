@@ -1,5 +1,7 @@
 @model Property
 @{
+    var variant = ViewData["Variant"] as string;
+
     var money = new System.Globalization.NumberFormatInfo { NumberGroupSeparator = ".", NumberDecimalSeparator = "," };
     string Euro(decimal value) => "€" + value.ToString("#,0", money);
 
@@ -11,6 +13,7 @@
     var listing = forSale && forRent ? "Shitje · Qira" : forSale ? "Shitje" : forRent ? "Qira" : null;
 
     var place = string.Join(" · ", new[] { Model.Neighbourhood?.Name, Model.City?.Name }.Where(s => !string.IsNullOrEmpty(s)));
+    var eyebrow = variant is "lg" or "h" ? place : Model.PropertyType?.Name + (place.Length > 0 ? " · " + place : "");
 
     var facts = new List<string>();
     if (Model.AreaM2 != null) facts.Add(Model.AreaM2 + " m²");
@@ -30,47 +33,84 @@
         mainPrice = Euro(Model.RentPrice!.Value) + " / muaj";
         if (Model.Deposit != null) extraPrice = "depozitë " + Euro(Model.Deposit.Value);
     }
+
+    var cardClass = variant switch
+    {
+        "lg" => "gd-card gd-card-lg",
+        "h" => "gd-card gd-card-h",
+        _ => "gd-card"
+    };
+    var photoClass = variant switch
+    {
+        "hero" => "gd-photo gd-tall gd-featured",
+        "lg" => "gd-photo gd-wide gd-featured",
+        "h" => "gd-photo gd-featured",
+        _ => "gd-photo"
+    };
 }
 
-<a class="gd-card" href="#">
-    <span class="gd-photo">
-        @if (listing != null)
+<a class="@cardClass" asp-area="Customer" asp-controller="Property" asp-action="Details" asp-route-id="@Model.Id">
+    <span class="@photoClass">
+        @if (listing != null && variant != "hero")
         {
             <span class="gd-chip">@listing</span>
         }
-        <span class="gd-ref">@Model.ReferenceCode</span>
+        @if (variant != "h")
+        {
+            <span class="gd-ref">@Model.ReferenceCode</span>
+        }
         @if (photo != null)
         {
-            <img src="@photo.ImageUrl" alt="@(photo.AltText ?? Model.Title)" loading="lazy" />
+            <img src="@photo.ImageUrl" alt="@(photo.AltText ?? Model.Title)" loading="@(variant == "hero" ? "eager" : "lazy")" />
         }
         else
         {
             <span class="gd-photo-empty"><i class="bi bi-image"></i></span>
         }
+        @if (variant == "hero")
+        {
+            <span class="gd-caption"><span>@place</span><strong>@(mainPrice ?? "Çmimi me kërkesë")</strong></span>
+        }
     </span>
-    <span class="gd-eyebrow">@Model.PropertyType?.Name@(place.Length > 0 ? " · " + place : "")</span>
-    <h2 class="gd-card-title">@Model.Title</h2>
-    @if (facts.Count > 0)
+    @if (variant != "hero")
     {
-        <ul class="gd-facts">
-            @foreach (var fact in facts)
+        <span class="gd-card-body">
+            <span class="gd-eyebrow">@eyebrow</span>
+            @if (variant is "lg" or "h")
             {
-                <li>@fact</li>
+                <h3 class="gd-card-title">@Model.Title</h3>
             }
-        </ul>
+            else
+            {
+                <h2 class="gd-card-title">@Model.Title</h2>
+            }
+            @if (facts.Count > 0)
+            {
+                <ul class="gd-facts">
+                    @foreach (var fact in facts)
+                    {
+                        <li>@fact</li>
+                    }
+                </ul>
+            }
+            <span class="gd-price">
+                @if (mainPrice != null)
+                {
+                    <strong>@mainPrice</strong>
+                    @if (extraPrice != null)
+                    {
+                        <span>@extraPrice</span>
+                    }
+                }
+                else
+                {
+                    <span>Çmimi me kërkesë</span>
+                }
+            </span>
+            @if (variant == "h")
+            {
+                <span class="gd-mono gd-muted small">REF @Model.ReferenceCode</span>
+            }
+        </span>
     }
-    <span class="gd-price">
-        @if (mainPrice != null)
-        {
-            <strong>@mainPrice</strong>
-            @if (extraPrice != null)
-            {
-                <span>@extraPrice</span>
-            }
-        }
-        else
-        {
-            <span>Çmimi me kërkesë</span>
-        }
-    </span>
 </a>
