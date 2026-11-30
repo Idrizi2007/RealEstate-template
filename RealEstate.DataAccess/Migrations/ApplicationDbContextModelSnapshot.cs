@@ -240,6 +240,56 @@ namespace RealEstate.DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Amenities");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            IconClass = "fa-solid fa-elevator",
+                            Name = "Ashensor"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            IconClass = "bi bi-p-square",
+                            Name = "Parkim"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            IconClass = "bi bi-wifi",
+                            Name = "Wi-Fi"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            IconClass = "bi bi-snow",
+                            Name = "Kondicioner"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            IconClass = "bi bi-water",
+                            Name = "Pamje nga deti"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            IconClass = "fa-solid fa-couch",
+                            Name = "E mobiluar"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            IconClass = "bi bi-tree",
+                            Name = "Kopsht"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            IconClass = "bi bi-shield-check",
+                            Name = "Siguri 24 orë"
+                        });
                 });
 
             modelBuilder.Entity("RealEstate.Models.City", b =>
@@ -261,6 +311,26 @@ namespace RealEstate.DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Cities");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            IsActive = true,
+                            Name = "Tiranë"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            IsActive = true,
+                            Name = "Durrës"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            IsActive = true,
+                            Name = "Vlorë"
+                        });
                 });
 
             modelBuilder.Entity("RealEstate.Models.ContactInfo", b =>
@@ -332,6 +402,57 @@ namespace RealEstate.DataAccess.Migrations
                     b.HasIndex("CityId");
 
                     b.ToTable("Neighbourhoods");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            CityId = 101,
+                            IsActive = true,
+                            Name = "Blloku"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            CityId = 101,
+                            IsActive = true,
+                            Name = "Komuna e Parisit"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            CityId = 101,
+                            IsActive = true,
+                            Name = "Ali Demi"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            CityId = 102,
+                            IsActive = true,
+                            Name = "Shëtitorja"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            CityId = 102,
+                            IsActive = true,
+                            Name = "Plazh"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            CityId = 103,
+                            IsActive = true,
+                            Name = "Lungomare"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            CityId = 103,
+                            IsActive = true,
+                            Name = "Uji i Ftohtë"
+                        });
                 });
 
             modelBuilder.Entity("RealEstate.Models.Property", b =>
@@ -417,6 +538,186 @@ namespace RealEstate.DataAccess.Migrations
                         .IsUnique();
 
                     b.ToTable("Properties");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            AreaM2 = 96,
+                            Bathrooms = 2,
+                            Bedrooms = 2,
+                            CityId = 101,
+                            CreatedAt = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "<p>Apartament me shumë dritë në zemër të Bllokut, me dy dhoma gjumi, dy banjo dhe ballkon.</p>",
+                            Floor = 5,
+                            IsActive = true,
+                            NeighbourhoodId = 101,
+                            PropertyTypeId = 101,
+                            ReferenceCode = "AP-101",
+                            SalePrice = 245000m,
+                            Title = "Apartament 2+1 në Bllok",
+                            TotalFloors = 9,
+                            YearBuilt = 2019
+                        },
+                        new
+                        {
+                            Id = 102,
+                            AreaM2 = 62,
+                            Bathrooms = 1,
+                            Bedrooms = 1,
+                            CityId = 102,
+                            CreatedAt = new DateTime(2026, 11, 27, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deposit = 450m,
+                            Description = "<p>Apartament 1+1 pranë shëtitores, me ballkon nga deti. Ofrohet për shitje ose me qira.</p>",
+                            Floor = 6,
+                            IsActive = true,
+                            MinimumTermMonths = 12,
+                            NeighbourhoodId = 104,
+                            PropertyTypeId = 101,
+                            ReferenceCode = "AP-102",
+                            RentPrice = 450m,
+                            SalePrice = 98000m,
+                            Title = "Apartament 1+1 me pamje nga deti",
+                            TotalFloors = 8,
+                            YearBuilt = 2021
+                        },
+                        new
+                        {
+                            Id = 103,
+                            AreaM2 = 240,
+                            Bathrooms = 3,
+                            Bedrooms = 4,
+                            CityId = 103,
+                            CreatedAt = new DateTime(2026, 11, 26, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "<p>Vilë tre kate me kopsht, parkim dhe pamje të hapur nga gjiri.</p>",
+                            IsActive = true,
+                            NeighbourhoodId = 107,
+                            PropertyTypeId = 102,
+                            ReferenceCode = "VL-103",
+                            SalePrice = 420000m,
+                            Title = "Vilë me kopsht në Uji i Ftohtë",
+                            TotalFloors = 3,
+                            YearBuilt = 2017
+                        },
+                        new
+                        {
+                            Id = 104,
+                            AreaM2 = 88,
+                            Bathrooms = 1,
+                            Bedrooms = 2,
+                            CityId = 101,
+                            CreatedAt = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deposit = 650m,
+                            Description = "<p>Apartament i mobiluar, gati për banim, pranë shkollave dhe transportit.</p>",
+                            Floor = 3,
+                            IsActive = true,
+                            MinimumTermMonths = 12,
+                            NeighbourhoodId = 102,
+                            PropertyTypeId = 101,
+                            ReferenceCode = "AP-104",
+                            RentPrice = 650m,
+                            Title = "Apartament 2+1 me qira në Komunën e Parisit",
+                            TotalFloors = 7,
+                            YearBuilt = 2015
+                        },
+                        new
+                        {
+                            Id = 105,
+                            AreaM2 = 74,
+                            Bathrooms = 1,
+                            CityId = 102,
+                            CreatedAt = new DateTime(2026, 11, 24, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deposit = 1800m,
+                            Description = "<p>Ambient tregtar me vitrinë të gjerë në një rrugë me shumë kalimtarë.</p>",
+                            Floor = 0,
+                            IsActive = true,
+                            MinimumTermMonths = 24,
+                            NeighbourhoodId = 104,
+                            PropertyTypeId = 103,
+                            ReferenceCode = "DQ-105",
+                            RentPrice = 900m,
+                            Title = "Dyqan pranë shëtitores",
+                            TotalFloors = 6,
+                            YearBuilt = 2018
+                        },
+                        new
+                        {
+                            Id = 106,
+                            AreaM2 = 130,
+                            Bathrooms = 2,
+                            CityId = 101,
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deposit = 2800m,
+                            Description = "<p>Zyrë e hapur me dy salla takimesh, ashensor dhe siguri 24 orë.</p>",
+                            Floor = 4,
+                            IsActive = true,
+                            MinimumTermMonths = 24,
+                            NeighbourhoodId = 101,
+                            PropertyTypeId = 104,
+                            ReferenceCode = "ZY-106",
+                            RentPrice = 1400m,
+                            Title = "Zyrë moderne në Bllok",
+                            TotalFloors = 10,
+                            YearBuilt = 2022
+                        },
+                        new
+                        {
+                            Id = 107,
+                            AreaM2 = 118,
+                            Bathrooms = 2,
+                            Bedrooms = 3,
+                            CityId = 101,
+                            CreatedAt = new DateTime(2026, 11, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "<p>Apartament familjar me tre dhoma gjumi, kuzhinë të veçantë dhe dy ballkone.</p>",
+                            Floor = 2,
+                            IsActive = true,
+                            NeighbourhoodId = 103,
+                            PropertyTypeId = 101,
+                            ReferenceCode = "AP-107",
+                            SalePrice = 168000m,
+                            Title = "Apartament 3+1 në Ali Demi",
+                            TotalFloors = 6,
+                            YearBuilt = 2012
+                        },
+                        new
+                        {
+                            Id = 108,
+                            AreaM2 = 38,
+                            Bathrooms = 1,
+                            Bedrooms = 1,
+                            CityId = 102,
+                            CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Deposit = 280m,
+                            Description = "<p>Garsoniere e vogël dhe praktike, pak minuta nga plazhi.</p>",
+                            Floor = 1,
+                            IsActive = true,
+                            MinimumTermMonths = 6,
+                            NeighbourhoodId = 105,
+                            PropertyTypeId = 101,
+                            ReferenceCode = "AP-108",
+                            RentPrice = 280m,
+                            Title = "Garsoniere pranë plazhit",
+                            TotalFloors = 5,
+                            YearBuilt = 2010
+                        },
+                        new
+                        {
+                            Id = 109,
+                            AreaM2 = 280,
+                            Bathrooms = 4,
+                            Bedrooms = 5,
+                            CityId = 103,
+                            CreatedAt = new DateTime(2026, 11, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "<p>Vilë pranë detit, me tarracë të madhe dhe parkim privat. Aktualisht jo në treg.</p>",
+                            IsActive = false,
+                            NeighbourhoodId = 106,
+                            PropertyTypeId = 102,
+                            ReferenceCode = "VL-109",
+                            SalePrice = 560000m,
+                            Title = "Vilë dykatëshe në Lungomare",
+                            TotalFloors = 2,
+                            YearBuilt = 2020
+                        });
                 });
 
             modelBuilder.Entity("RealEstate.Models.PropertyAmenity", b =>
@@ -432,6 +733,118 @@ namespace RealEstate.DataAccess.Migrations
                     b.HasIndex("AmenityId");
 
                     b.ToTable("PropertyAmenities");
+
+                    b.HasData(
+                        new
+                        {
+                            PropertyId = 101,
+                            AmenityId = 101
+                        },
+                        new
+                        {
+                            PropertyId = 101,
+                            AmenityId = 102
+                        },
+                        new
+                        {
+                            PropertyId = 101,
+                            AmenityId = 104
+                        },
+                        new
+                        {
+                            PropertyId = 102,
+                            AmenityId = 101
+                        },
+                        new
+                        {
+                            PropertyId = 102,
+                            AmenityId = 105
+                        },
+                        new
+                        {
+                            PropertyId = 102,
+                            AmenityId = 106
+                        },
+                        new
+                        {
+                            PropertyId = 103,
+                            AmenityId = 102
+                        },
+                        new
+                        {
+                            PropertyId = 103,
+                            AmenityId = 105
+                        },
+                        new
+                        {
+                            PropertyId = 103,
+                            AmenityId = 107
+                        },
+                        new
+                        {
+                            PropertyId = 104,
+                            AmenityId = 103
+                        },
+                        new
+                        {
+                            PropertyId = 104,
+                            AmenityId = 104
+                        },
+                        new
+                        {
+                            PropertyId = 104,
+                            AmenityId = 106
+                        },
+                        new
+                        {
+                            PropertyId = 105,
+                            AmenityId = 104
+                        },
+                        new
+                        {
+                            PropertyId = 106,
+                            AmenityId = 101
+                        },
+                        new
+                        {
+                            PropertyId = 106,
+                            AmenityId = 103
+                        },
+                        new
+                        {
+                            PropertyId = 106,
+                            AmenityId = 108
+                        },
+                        new
+                        {
+                            PropertyId = 107,
+                            AmenityId = 101
+                        },
+                        new
+                        {
+                            PropertyId = 107,
+                            AmenityId = 102
+                        },
+                        new
+                        {
+                            PropertyId = 108,
+                            AmenityId = 106
+                        },
+                        new
+                        {
+                            PropertyId = 109,
+                            AmenityId = 102
+                        },
+                        new
+                        {
+                            PropertyId = 109,
+                            AmenityId = 105
+                        },
+                        new
+                        {
+                            PropertyId = 109,
+                            AmenityId = 107
+                        });
                 });
 
             modelBuilder.Entity("RealEstate.Models.PropertyImage", b =>
@@ -465,6 +878,233 @@ namespace RealEstate.DataAccess.Migrations
                     b.HasIndex("PropertyId");
 
                     b.ToTable("PropertyImages");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/101-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 101,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 102,
+                            AltText = "Dhoma e ndenjes",
+                            ImageUrl = "/images/seed/101-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 101,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 103,
+                            AltText = "Kuzhina",
+                            ImageUrl = "/images/seed/101-3.svg",
+                            IsPrimary = false,
+                            PropertyId = 101,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 104,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/102-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 102,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 105,
+                            AltText = "Dhoma e ndenjes",
+                            ImageUrl = "/images/seed/102-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 102,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 106,
+                            AltText = "Dhoma e gjumit",
+                            ImageUrl = "/images/seed/102-3.svg",
+                            IsPrimary = false,
+                            PropertyId = 102,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 107,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/103-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 103,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 108,
+                            AltText = "Dhoma e ndenjes",
+                            ImageUrl = "/images/seed/103-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 103,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 109,
+                            AltText = "Dhoma e gjumit",
+                            ImageUrl = "/images/seed/103-3.svg",
+                            IsPrimary = false,
+                            PropertyId = 103,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 110,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/104-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 104,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 111,
+                            AltText = "Dhoma e ndenjes",
+                            ImageUrl = "/images/seed/104-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 104,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 112,
+                            AltText = "Kuzhina",
+                            ImageUrl = "/images/seed/104-3.svg",
+                            IsPrimary = false,
+                            PropertyId = 104,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 113,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/105-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 105,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 114,
+                            AltText = "Brenda dyqanit",
+                            ImageUrl = "/images/seed/105-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 105,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 115,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/106-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 106,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 116,
+                            AltText = "Brenda zyrës",
+                            ImageUrl = "/images/seed/106-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 106,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 117,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/107-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 107,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 118,
+                            AltText = "Dhoma e ndenjes",
+                            ImageUrl = "/images/seed/107-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 107,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 119,
+                            AltText = "Dhoma e gjumit",
+                            ImageUrl = "/images/seed/107-3.svg",
+                            IsPrimary = false,
+                            PropertyId = 107,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 120,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/108-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 108,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 121,
+                            AltText = "Dhoma e gjumit",
+                            ImageUrl = "/images/seed/108-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 108,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 122,
+                            AltText = "Kuzhina",
+                            ImageUrl = "/images/seed/108-3.svg",
+                            IsPrimary = false,
+                            PropertyId = 108,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 123,
+                            AltText = "Pamje nga jashtë",
+                            ImageUrl = "/images/seed/109-1.svg",
+                            IsPrimary = true,
+                            PropertyId = 109,
+                            SortOrder = 0
+                        },
+                        new
+                        {
+                            Id = 124,
+                            AltText = "Dhoma e ndenjes",
+                            ImageUrl = "/images/seed/109-2.svg",
+                            IsPrimary = false,
+                            PropertyId = 109,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 125,
+                            AltText = "Kuzhina",
+                            ImageUrl = "/images/seed/109-3.svg",
+                            IsPrimary = false,
+                            PropertyId = 109,
+                            SortOrder = 2
+                        });
                 });
 
             modelBuilder.Entity("RealEstate.Models.PropertyType", b =>
@@ -483,6 +1123,28 @@ namespace RealEstate.DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PropertyTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            Name = "Apartament"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Name = "Vilë"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Name = "Dyqan"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Name = "Zyrë"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -595,12 +1257,17 @@ namespace RealEstate.DataAccess.Migrations
             modelBuilder.Entity("RealEstate.Models.PropertyImage", b =>
                 {
                     b.HasOne("RealEstate.Models.Property", "Property")
-                        .WithMany()
+                        .WithMany("Images")
                         .HasForeignKey("PropertyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Property");
+                });
+
+            modelBuilder.Entity("RealEstate.Models.Property", b =>
+                {
+                    b.Navigation("Images");
                 });
 #pragma warning restore 612, 618
         }
