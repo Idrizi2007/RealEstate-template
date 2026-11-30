@@ -20,7 +20,7 @@
                 <h1>Shtëpi me dritë, në lagjet që <em>i njihni.</em></h1>
                 <p class="gd-lead">Prona për shitje dhe me qira, të vizituara dhe të fotografuara nga ne. Na shkruani dhe ju tregojmë pronën sot.</p>
 
-                <form class="gd-ledger" method="get" role="search" asp-area="Customer" asp-controller="Property" asp-action="Index">
+                <form class="gd-ledger" method="get" role="search" autocomplete="off" asp-area="Customer" asp-controller="Property" asp-action="Index" data-filter>
                     <div class="gd-tabs">
                         <input type="radio" class="btn-check" name="listing" id="listingSale" value="shitje" checked />
                         <label class="gd-tab" for="listingSale">Shitje</label>
@@ -174,3 +174,7 @@
         </div>
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/property-filter.js" asp-append-version="true"></script>
+}

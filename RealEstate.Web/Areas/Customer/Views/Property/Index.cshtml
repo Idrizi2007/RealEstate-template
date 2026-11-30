@@ -1,7 +1,7 @@
-@model IEnumerable<Property>
+@model RealEstate.Web.ViewModels.PropertyFilterVM
 @{
     ViewData["Title"] = "Pronat";
-    var count = Model.Count();
+    var listing = Model.Listing ?? "";
 }
 
 <div class="gd-section-head">
@@ -9,23 +9,55 @@
         <div class="gd-eyebrow">Katalogu</div>
         <h1>Të gjitha <em>pronat</em></h1>
     </div>
-    <p class="gd-mono">@count @(count == 1 ? "pronë" : "prona")</p>
 </div>
 
-@if (count == 0)
-{
-    <div class="gd-empty-state">
-        <i class="bi bi-house"></i>
-        <p>Për momentin nuk ka prona në listë. Na shkruani dhe ju njoftojmë kur të dalë diçka.</p>
-        <a class="btn-gd text-decoration-none" href="#kontakti"><i class="bi bi-whatsapp"></i>Na shkruani</a>
+<form class="gd-ledger gd-filter" method="get" role="search" autocomplete="off" asp-area="Customer" asp-controller="Property" asp-action="Index" data-filter>
+    <div class="gd-tabs">
+        <input type="radio" class="btn-check" name="listing" id="listingAll" value="" checked="@(listing != "shitje" && listing != "qira")" />
+        <label class="gd-tab" for="listingAll">Të gjitha</label>
+        <input type="radio" class="btn-check" name="listing" id="listingSale" value="shitje" checked="@(listing == "shitje")" />
+        <label class="gd-tab" for="listingSale">Shitje</label>
+        <input type="radio" class="btn-check" name="listing" id="listingRent" value="qira" checked="@(listing == "qira")" />
+        <label class="gd-tab" for="listingRent">Qira</label>
     </div>
-}
-else
-{
-    <div class="gd-grid">
-        @foreach (var property in Model)
-        {
-            <partial name="_PropertyCard" model="property" />
-        }
+    <div class="gd-fields">
+        <div class="gd-field">
+            <label for="filterCity">Qyteti</label>
+            <select class="form-select" id="filterCity" name="cityId">
+                <option value="">Të gjitha</option>
+                @foreach (var city in Model.Cities.OrderBy(c => c.Name))
+                {
+                    <option value="@city.Id" selected="@(Model.CityId == city.Id)">@city.Name</option>
+                }
+            </select>
+        </div>
+        <div class="gd-field">
+            <label for="filterType">Lloji</label>
+            <select class="form-select" id="filterType" name="typeId">
+                <option value="">Të gjitha</option>
+                @foreach (var type in Model.PropertyTypes.OrderBy(t => t.Name))
+                {
+                    <option value="@type.Id" selected="@(Model.TypeId == type.Id)">@type.Name</option>
+                }
+            </select>
+        </div>
+        <div class="gd-field">
+            <label for="filterPrice">Çmimi deri</label>
+            <select class="form-select" id="filterPrice" name="maxPrice" data-value="@Model.MaxPrice">
+                <option value="">Pa kufi</option>
+            </select>
+        </div>
+        <a class="btn-gd-line text-decoration-none" asp-area="Customer" asp-controller="Property" asp-action="Index" data-filter-clear>Pastro</a>
     </div>
+    <noscript><button type="submit" class="btn-gd w-100">Kërko</button></noscript>
+</form>
+
+<span class="visually-hidden" role="status" id="filterStatus"></span>
+
+<div id="filterResults">
+    <partial name="_Results" model="Model" />
+</div>
+
+@section Scripts {
+    <script src="~/js/property-filter.js" asp-append-version="true"></script>
 }

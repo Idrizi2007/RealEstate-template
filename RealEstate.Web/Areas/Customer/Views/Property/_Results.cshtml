@@ -1,0 +1,36 @@
+@model RealEstate.Web.ViewModels.PropertyFilterVM
+@{
+    var count = Model.Properties.Count;
+    var filtered = !string.IsNullOrEmpty(Model.Listing) || Model.CityId != null || Model.TypeId != null || Model.MaxPrice != null;
+}
+
+<p class="gd-results-count gd-mono">@count @(count == 1 ? "pronë" : "prona")</p>
+
+@if (count > 0)
+{
+    <div class="gd-grid">
+        @foreach (var property in Model.Properties)
+        {
+            <partial name="_PropertyCard" model="property" />
+        }
+    </div>
+}
+else if (filtered)
+{
+    <div class="gd-empty-state">
+        <i class="bi bi-search"></i>
+        <p>Asnjë pronë nuk përputhet me këto filtra.</p>
+        <div class="gd-actions justify-content-center">
+            <a class="btn-gd text-decoration-none" asp-area="Customer" asp-controller="Property" asp-action="Index" data-filter-clear>Pastro filtrat</a>
+            <a class="btn-gd-line text-decoration-none" href="#kontakti"><i class="bi bi-whatsapp"></i>Na shkruani</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="gd-empty-state">
+        <i class="bi bi-house"></i>
+        <p>Për momentin nuk ka prona në listë. Na shkruani dhe ju njoftojmë kur të dalë diçka.</p>
+        <a class="btn-gd text-decoration-none" href="#kontakti"><i class="bi bi-whatsapp"></i>Na shkruani</a>
+    </div>
+}
